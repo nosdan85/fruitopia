@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow A Garden Shop</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    header {
+      background-color: #4CAF50;
+      padding: 20px;
+      color: white;
+    }
+    .item {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      margin: 20px auto;
+      padding: 20px;
+      width: 300px;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .footer {
+      margin-top: 50px;
+      font-size: 0.8em;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Grow A Garden Item Shop</h1>
+    <p>Choose your item and checkout with PayPal, LTC, or Robux</p>
+  </header>  <div class="item">
+    <h2>Rare Seed Pack</h2>
+    <p>Price: $4.99 / 30 Robux / 0.0007 LTC</p>
+    <button onclick="checkout('Rare Seed Pack')">Buy Now</button>
+  </div>  <div class="item">
+    <h2>Super Fertilizer</h2>
+    <p>Price: $7.99 / 45 Robux / 0.001 LTC</p>
+    <button onclick="checkout('Super Fertilizer')">Buy Now</button>
+  </div>  <div class="item">
+    <h2>Garden VIP Access</h2>
+    <p>Price: $14.99 / 100 Robux / 0.0019 LTC</p>
+    <button onclick="checkout('Garden VIP Access')">Buy Now</button>
+  </div>  <script>
+    function checkout(item) {
+      const uid = prompt("Enter your Grow A Garden UID:");
+      const method = prompt("Choose your payment method: paypal / robux / ltc");
+      let redirectUrl = "";
+
+      switch (method.toLowerCase()) {
+        case "paypal":
+          redirectUrl = `https://www.paypal.me/yourusername?amount=5&note=${encodeURIComponent(item + ' - UID: ' + uid)}`;
+          break;
+        case "robux":
+          redirectUrl = `https://discord.com/invite/yourserver`; // Replace with Robux payment instructions
+          break;
+        case "ltc":
+          redirectUrl = `litecoin:yourltcaddress?amount=0.0007&message=${encodeURIComponent(item + ' - UID: ' + uid)}`;
+          break;
+        default:
+          alert("Invalid payment method. Please choose paypal, robux, or ltc.");
+          return;
+      }
+      window.location.href = redirectUrl;
+    }
+  </script>  <div class="footer">
+    <p>© 2025 Grow A Garden Shop. All rights reserved.</p>
+  </div>
+</body>
+</html>
